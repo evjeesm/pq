@@ -1,5 +1,7 @@
 *
 
+!.gitmodules
 !.gitignore
+!deap
 !*.c
 !*.h
