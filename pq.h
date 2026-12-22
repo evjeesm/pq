@@ -18,10 +18,12 @@
 
 #define PQ_DECLARE(P)                                                          \
   typedef struct PQ(P) PQ(P);                                                  \
-  typedef struct PQ_NODE(P) {                                                  \
+  typedef struct PQ_NODE(P) PQ_NODE(P);                                        \
+  struct PQ_NODE(P) {                                                          \
       P priority;                                                              \
       void *data;                                                              \
-  } PQ_NODE(P);                                                                \
+  };                                                                           \
+                                                                               \
                                                                                \
   PQ(P)*     PQ_FN(create  ,P) (arena_t *const arena, const size_t capacity);  \
   void       PQ_FN(push    ,P) (PQ(P) *const pq, PQ_NODE(P) node);             \
@@ -31,7 +33,6 @@
 
 
 #define PQ_IMPLEMENT(P, is_prior)                                              \
-  PQ_DECLARE(P)                                                                \
   DEAP_IMPLEMENT(DEAP_D,PQ_NODE(P),is_prior)                                   \
                                                                                \
   struct PQ(P) {                                                               \
@@ -43,7 +44,7 @@
   }                                                                            \
                                                                                \
   void PQ_FN(push,P) (PQ(P) *const pq, PQ_NODE(P) node) {                      \
-      return DEAP_PUSH(P)(DEAP_CAST(P,pq), node);                              \
+      DEAP_PUSH(P)(DEAP_CAST(P,pq), node);                                     \
   }                                                                            \
                                                                                \
   PQ_NODE(P) PQ_FN(pop,P) (PQ(P) *const pq) {                                  \

@@ -35,9 +35,9 @@ int main(void)
     pq_push(pq, (pq_node_t){.priority=1, .data="world, "});
 
     pq_node_t node;
-    node = pq_pop(pq); printf("priority: %d, %s\n", node.priority, node.data);
-    node = pq_pop(pq); printf("priority: %d, %s\n", node.priority, node.data);
-    node = pq_pop(pq); printf("priority: %d, %s\n", node.priority, node.data);
+    node = pq_pop(pq); printf("priority: %zu, %s\n", node.priority, (char*)node.data);
+    node = pq_pop(pq); printf("priority: %zu, %s\n", node.priority, (char*)node.data);
+    node = pq_pop(pq); printf("priority: %zu, %s\n", node.priority, (char*)node.data);
 
     free_heap_arena(arena);
     return 0;
